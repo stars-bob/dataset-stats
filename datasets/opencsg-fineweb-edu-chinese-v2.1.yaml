@@ -1,0 +1,69 @@
+name: "opencsg/Fineweb-Edu-Chinese-V2.1"
+display_name: "Chinese Fineweb Edu V2.1"
+source: "huggingface"
+official_url: "https://huggingface.co/datasets/opencsg/Fineweb-Edu-Chinese-V2.1"
+authors: ["OpenCSG"]
+license: "apache-2.0"
+
+description: |
+  专为中文教育领域NLP任务设计的高质量预训练数据集。
+  相比V2版本新增了两个数据源：map-cc 和 opencsg-cc，
+  并保留了分数在2-3分之间的数据。
+
+stats:
+  samples:
+    total_estimate: "100M-1B"  # 标签显示在100M到1B之间
+    by_score:  # 按质量分数分层
+      score_2_3: "分布在 2_3/ 目录"
+      score_3_4: "分布在 3_4/ 目录"
+      score_4_5: "分布在 4_5/ 目录 (高质量)"
+  size_gb: ~2400  # usedStorage: 2416187195398 bytes ≈ 2.42 TB
+  tokens: "未明确提供，估算约数百B级别"
+
+format:
+  type: "parquet"
+  schema:
+    - name: "text"
+      dtype: "string"
+      description: "主要文本内容"
+    - name: "score"
+      dtype: "float64"
+      description: "教育质量分数 (0-5)"
+    - name: "int_score"
+      dtype: "int64"
+      description: "整数分数"
+    - name: "url"
+      dtype: "string"
+      description: "来源URL"
+    - name: "date"
+      dtype: "string"
+      description: "抓取日期"
+  extraction_rules: |
+    1. 数据按质量分数分层存储：2_3/, 3_4/, 4_5/
+    2. 可通过 HuggingFace datasets 库加载特定分数段
+    3. 每个 parquet 文件约 10MB
+
+provenance:
+  sources:
+    - "Common Crawl (CC)"
+    - "map-cc"
+    - "opencsg-cc"
+  cleaning_process: |
+    1. 使用教育内容评分模型进行质量打分 (0-5分)
+    2. 保留2分及以上的数据
+    3. 按分数分层：2-3分、3-4分、4-5分
+  purpose: "中文教育领域大语言模型预训练"
+
+metadata:
+  created_date: "2025-01-15"
+  last_modified: "2026-01-28"
+  languages: ["zh"]
+  downloads: 54689
+  likes: 65
+  arxiv: "2501.08197"
+  tags: ["education", "chinese", "pretraining"]
+
+notes: |
+  - V2版本已弃用，推荐使用V2.1
+  - 这是目前开源社区中质量最高的中文教育数据集之一
+  - 分数4-5的数据质量接近专业教育材料

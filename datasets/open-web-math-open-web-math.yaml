@@ -1,0 +1,66 @@
+name: "open-web-math/open-web-math"
+display_name: "OpenWebMath"
+source: "huggingface"
+official_url: "https://huggingface.co/datasets/open-web-math/open-web-math"
+authors: ["Keiran Paster", "Marco Dos Santos", "Zhangir Azerbayev", "Jimmy Ba"]
+license: "odc-by"
+
+description: |
+  从互联网上收集的高质量数学文本数据集。
+  从超过200B个Common Crawl HTML文件中过滤提取，
+  最终得到630万份文档，包含147亿个token。
+  用于预训练和微调大语言模型。
+
+stats:
+  samples:
+    train: 6315233  # 约630万条
+    total: 6315233
+  size_gb:
+    download_size: 16.4  # 16.37 GB
+    dataset_size: 56.7   # 56.65 GB (解压后)
+  tokens: "14.7B"  # 147亿token
+  avg_tokens_per_sample: ~2328
+
+format:
+  type: "parquet"
+  schema:
+    - name: "url"
+      dtype: "string"
+      description: "网页来源URL"
+    - name: "text"
+      dtype: "string"
+      description: "提取的数学文本内容"
+    - name: "date"
+      dtype: "string"
+      description: "网页抓取日期"
+    - name: "metadata"
+      dtype: "string"
+      description: "额外元数据 (JSON格式)"
+  extraction_rules: |
+    1. 共114个 parquet 分片
+    2. 使用 datasets 库加载: load_dataset("open-web-math/open-web-math")
+    3. metadata 字段为JSON字符串，需解析
+
+provenance:
+  sources:
+    - "Common Crawl (200B+ HTML files)"
+  cleaning_process: |
+    1. 从Common Crawl中过滤包含数学内容的页面
+    2. 使用数学内容检测模型进行筛选
+    3. 提取高质量数学文本
+    4. 去除低质量和重复内容
+  purpose: "数学领域大语言模型预训练和微调"
+
+metadata:
+  created_date: "2023-09-06"
+  last_modified: "2023-10-17"
+  languages: ["en"]
+  downloads: 11703
+  likes: 329
+  arxiv: "2310.06786"
+  tags: ["math", "pretraining", "common-crawl"]
+
+notes: |
+  - 当前最受欢迎的数学预训练数据集之一
+  - 被用于多个开源数学模型 (如 Llemma, InternLM-Math 等)
+  - 论文: OpenWebMath: A Dataset of Mathematical Documents from the Web

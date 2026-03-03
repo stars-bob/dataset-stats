@@ -1,0 +1,80 @@
+name: "TigerResearch/pretrain_zh"
+display_name: "TigerBot Pretrain Chinese"
+source: "huggingface"
+official_url: "https://huggingface.co/datasets/TigerResearch/pretrain_zh"
+authors: ["TigerResearch (虎博科技)"]
+license: "apache-2.0"
+
+description: |
+  TigerBot 预训练数据的中文部分。
+  包含中文书籍、中文互联网文本、中文百科三大类数据。
+
+stats:
+  samples:
+    train: 16905023  # 约1690万条
+    total: 16905023
+  size_gb:
+    download_size: 25.7   # 25.66 GB
+    dataset_size: 58.0    # 58.04 GB (解压后)
+  tokens: "未明确提供，估算约15-20B"
+  avg_tokens_per_sample: ~3433
+
+  by_source_uncompressed:  # 未压缩前大小
+    zh-books: "12 GB"     # 中文书籍
+    zh-webtext: "25 GB"   # 中文互联网
+    zh-wiki: "19 GB"      # 中文百科
+    # 总计约 56 GB (与 dataset_size 58GB 接近)
+
+format:
+  type: "parquet"
+  schema:
+    - name: "dataType"
+      dtype: "string"
+      description: "数据类型/来源"
+    - name: "title"
+      dtype: "string"
+      description: "标题"
+    - name: "content"
+      dtype: "string"
+      description: "正文内容"
+    - name: "uniqueKey"
+      dtype: "string"
+      description: "唯一标识"
+    - name: "titleUkey"
+      dtype: "string"
+      description: "标题唯一键"
+    - name: "id"
+      dtype: "int64"
+      description: "自增ID"
+  extraction_rules: |
+    1. 共117个 parquet 分片
+    2. 可通过 dataType 字段过滤特定来源
+    3. 主要 content 字段为训练内容
+
+provenance:
+  sources:
+    - "中文书籍 (zh-books)"
+    - "中文互联网 (zh-webtext)"
+    - "中文维基百科 (zh-wiki)"
+  cleaning_process: |
+    具体清洗流程未公开详细文档
+  purpose: "TigerBot 大语言模型中文预训练"
+
+metadata:
+  created_date: "2023-06-01"
+  last_modified: "2023-06-14"
+  languages: ["zh"]
+  downloads: 914
+  likes: 120
+  tags: ["chinese", "pretraining", "tigerbot"]
+
+related_datasets:
+  - "TigerResearch/pretrain_en"  # 英文预训练数据
+  - "TigerResearch/sft"          # 指令微调数据
+  - "TigerResearch/dev_pretrain" # 开发用预训练数据
+  - "TigerResearch/dev_sft"      # 开发用SFT数据
+
+notes: |
+  - TigerBot 是虎博科技开源的大语言模型
+  - 这是pretrain_zh的完整版
+  - 还有英文版 pretrain_en 可供中英双语训练

@@ -1,0 +1,86 @@
+name: "HuggingFaceFW/fineweb_edu_100BT-shuffled"
+display_name: "FineWeb-Edu 100BT (Shuffled)"
+source: "huggingface"
+official_url: "https://huggingface.co/datasets/HuggingFaceFW/fineweb_edu_100BT-shuffled"
+authors: ["HuggingFace FineWeb Team"]
+license: "odc-by"
+
+description: |
+  FineWeb-Edu 100B tokens 的全局随机打乱版本。
+  属于 Smol-Data 集合 - 经过验证的高质量预训练数据混合。
+  适用于需要随机文档顺序的预训练场景。
+
+stats:
+  samples:
+    train: 102063987  # 约1.02亿条
+    total: 102063987
+  size_gb: ~302.8  # usedStorage: 302789586187 bytes
+  tokens: "~100B"  # 约1000亿token
+  avg_tokens_per_sample: ~980  # 估算
+
+format:
+  type: "parquet"
+  schema:
+    - name: "text"
+      dtype: "string"
+      description: "文档内容"
+    - name: "id"
+      dtype: "string"
+      description: "文档ID"
+    - name: "dump"
+      dtype: "string"
+      description: "Common Crawl dump名称"
+    - name: "url"
+      dtype: "string"
+      description: "来源URL"
+    - name: "date"
+      dtype: "string"
+      description: "抓取日期"
+    - name: "file_path"
+      dtype: "string"
+      description: "原始文件路径"
+    - name: "language"
+      dtype: "string"
+      description: "语言代码"
+    - name: "language_score"
+      dtype: "float64"
+      description: "语言置信度"
+    - name: "token_count"
+      dtype: "int64"
+      description: "token数量"
+    - name: "score"
+      dtype: "float64"
+      description: "教育内容质量分数"
+    - name: "int_score"
+      dtype: "int64"
+      description: "整数分数"
+    - name: "dataset"
+      dtype: "string"
+      description: "子数据集标识"
+  extraction_rules: |
+    1. 直接加载 parquet 文件
+    2. 共100个分片 (train-00000-of-00100 到 train-00099-of-00100)
+    3. 使用 seed=42 全局打乱
+
+provenance:
+  sources:
+    - "Common Crawl"
+  cleaning_process: |
+    1. 从 FineWeb 中提取
+    2. 使用教育内容分类器评分
+    3. 选择高质量教育内容
+    4. 全局随机打乱 (seed=42)
+  purpose: "大语言模型预训练 (需要随机顺序的场景)"
+
+metadata:
+  created_date: "2026-02-15"
+  last_modified: "2026-03-02"
+  languages: ["en"]
+  downloads: 199
+  likes: 0
+  tags: ["pretraining", "smol-data", "shuffled"]
+
+notes: |
+  - 这是 fineweb_edu_100BT 的打乱版本
+  - 如果不需要打乱顺序，可以使用原版 HuggingFaceFW/fineweb_edu_100BT
+  - 属于 SmolLM 项目的一部分

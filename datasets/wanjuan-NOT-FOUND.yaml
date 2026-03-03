@@ -1,0 +1,43 @@
+name: "wanjuan (原版万卷)"
+display_name: "WanJuan 1.0 / 万卷 原文"
+source: "huggingface"
+official_url: "N/A - 未找到官方仓库"
+status: "NOT_FOUND"
+
+description: |
+  ⚠️ 未能在 HuggingFace 上找到原版 WanJuan (万卷) 数据集。
+  
+  搜索发现：
+  1. opendatalab/WanJuan-Thai, WanJuan-Korean 等语言版本存在
+  2. facat/wanjuan 是考试题库，不是预训练语料
+  3. 原版中文 WanJuan 1.0 可能已下架或需要特殊申请
+  
+  可能的获取途径：
+  - 上海人工智能实验室 (Shanghai AI Laboratory) 官网
+  - OpenDataLab 官方网站直接申请
+  - 通过学术渠道联系作者
+
+alternative_datasets:
+  - name: "opendatalab/WanJuan-Thai"
+    url: "https://huggingface.co/datasets/opendatalab/WanJuan-Thai"
+    description: "万卷泰语版本，155GB+"
+  - name: "opendatalab/WanJuan-Korean"
+    url: "https://huggingface.co/datasets/opendatalab/WanJuan-Korean"
+    description: "万卷韩语版本，280GB+"
+  - name: "opendatalab/WanJuan-Arabic"
+    url: "https://huggingface.co/datasets/opendatalab/WanJuan-Arabic"
+    description: "万卷阿拉伯语版本，220GB+"
+  - name: "opendatalab/WanJuan-Russian"
+    url: "https://huggingface.co/datasets/opendatalab/WanJuan-Russian"
+    description: "万卷俄语版本，280GB+"
+
+metadata:
+  expected_content: "据公开资料，原版万卷包含约1TB中文多模态语料"
+  created_by: "上海人工智能实验室 (Shanghai AI Laboratory)"
+  paper: "InternLM: A Multilingual Language Model with Progressively Enhanced Capabilities"
+
+notes: |
+  建议：
+  1. 访问 https://opendatalab.com/ 查看是否需要注册申请
+  2. 联系上海AI Lab获取数据
+  3. 考虑使用 opencsg/Fineweb-Edu-Chinese-V2.1 作为替代
